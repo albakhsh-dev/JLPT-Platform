@@ -481,8 +481,10 @@ async def generate_reading(request: Request):
     return get_offline_fallback(level, interest)
 
 # Serve static assets and files (mounted after API routes)
-app.mount("/assets", StaticFiles(directory="assets"), name="assets")
-app.mount("/", StaticFiles(directory=".", html=True), name="static")
+if os.path.isdir("assets"):
+    app.mount("/assets", StaticFiles(directory="assets"), name="assets")
+if os.path.isfile("index.html"):
+    app.mount("/", StaticFiles(directory=".", html=True), name="static")
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8000))

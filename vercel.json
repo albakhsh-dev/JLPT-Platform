@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/chat",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/generate_reading",
+      "destination": "/api/index"
+    }
+  ]
+}
